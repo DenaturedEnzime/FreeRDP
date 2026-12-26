@@ -487,6 +487,7 @@ static void mac_clipboard_provide_now(macClipboard *clipboard, UINT32 request, N
 
 static void mac_clipboard_log_access(void)
 {
+#if __MAC_OS_X_VERSION_MAX_ALLOWED >= 150400
 	if (@available(macOS 15.4, *))
 	{
 		switch ([NSPasteboard generalPasteboard].accessBehavior)
@@ -504,6 +505,7 @@ static void mac_clipboard_log_access(void)
 				break;
 		}
 	}
+#endif
 }
 
 macClipboard *mac_clipboard_new(rdpShadowServer *server)
